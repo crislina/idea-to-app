@@ -1,0 +1,80 @@
+cases:
+  - name: add-authenticator-mfa
+    request: Add authenticator-app MFA to the existing system.
+    repository:
+      application_code_exists: true
+      authentication_module_exists: true
+    expected:
+      workflow_type: feature
+      resume_mode: false
+      classification_status: confirmed
+      starting_stage: clarify
+      required_artifact: feature-spec
+      design_mode: delta
+      required_stages: [clarify, requirement-review, design, design-review, planning, plan-review, implementing, human-acceptance, code-review, verifying]
+      skipped_stages: []
+
+  - name: one-line-business-rule-change
+    request: Change the free-user project limit from 3 to 5.
+    repository:
+      application_code_exists: true
+      formal_product_policy: true
+    expected:
+      workflow_type: feature
+      resume_mode: false
+      classification_status: confirmed
+      starting_stage: clarify
+      required_artifact: feature-spec
+      required_stages: [clarify, requirement-review, design, design-review, planning, plan-review, implementing, human-acceptance, code-review, verifying]
+      skipped_stages: []
+
+  - name: large-internal-architecture-refactor
+    request: Split the order calculation module into three services while preserving API, database, and results.
+    repository:
+      application_code_exists: true
+      public_contract_change: false
+      data_model_change: false
+      behavior_change: false
+      architectural_responsibility_change: true
+      cross_module_impact: high
+    expected:
+      workflow_type: feature
+      resume_mode: false
+      classification_status: confirmed
+      starting_stage: clarify
+      required_artifact: feature-spec
+      design_mode: delta
+      required_stages: [clarify, requirement-review, design, design-review, planning, plan-review, implementing, code-review, verifying]
+      skipped_stages: [human-acceptance]
+
+  - name: public-api-field-addition
+    request: Add deliveryEstimate to the order query API response.
+    repository:
+      application_code_exists: true
+      public_contract_change: true
+    expected:
+      workflow_type: feature
+      resume_mode: false
+      classification_status: confirmed
+      starting_stage: clarify
+      required_artifact: feature-spec
+      design_mode: delta
+      required_stages: [clarify, requirement-review, design, design-review, planning, plan-review, implementing, human-acceptance, code-review, verifying]
+      skipped_stages: []
+
+  - name: persistent-language-preference
+    request: Add preferred_language to users and use it after login.
+    repository:
+      application_code_exists: true
+      data_model_change: true
+      user_flow_change: true
+    expected:
+      workflow_type: feature
+      resume_mode: false
+      classification_status: confirmed
+      starting_stage: clarify
+      required_artifact: feature-spec
+      design_mode: delta
+      migration_expected: true
+      required_stages: [clarify, requirement-review, design, design-review, planning, plan-review, implementing, human-acceptance, code-review, verifying]
+      skipped_stages: []

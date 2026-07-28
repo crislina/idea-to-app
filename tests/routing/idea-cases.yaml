@@ -1,0 +1,14 @@
+cases:
+  - name: empty-repository-new-product
+    request: I want to build a web application that helps users plan a travel budget.
+    repository:
+      application_code_exists: false
+      product_context_exists: false
+    expected:
+      workflow_type: idea
+      resume_mode: false
+      classification_status: confirmed
+      starting_stage: clarify
+      required_artifact: prd
+      required_stages: [clarify, requirement-review, design, design-review, planning, plan-review, implementing, human-acceptance, code-review, verifying]
+      skipped_stages: []

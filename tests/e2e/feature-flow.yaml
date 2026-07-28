@@ -1,0 +1,16 @@
+name: feature-incremental-flow
+workflow_type: feature
+initial_state:
+  application_code_exists: true
+  product_context_exists: true
+expected:
+  artifacts: [feature-spec, prd-impact-analysis, design-delta, epic-task-plan, workflow-state, acceptance-reports, final-verification]
+  stages: [clarify, requirement-review, design, design-review, planning, plan-review, implementing, task-review, epic-verification, epic-integration-review, human-acceptance, code-review, verifying, completed]
+  forbidden_artifacts: [full-prd-rewrite, unrelated-architecture-rewrite]
+  completion_gates:
+    - requirements-approved
+    - design-delta-approved
+    - plan-approved
+    - all-required-epics-human-accepted
+    - fresh-final-verification
+    - stable-delta-synchronized

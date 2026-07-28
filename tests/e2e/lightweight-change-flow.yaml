@@ -1,0 +1,12 @@
+name: lightweight-change-flow
+workflow_type: change
+initial_state:
+  application_code_exists: true
+expected:
+  artifacts: [change-spec, workflow-state, final-verification]
+  stages: [clarify, requirement-review, implementing, code-review, verifying, completed]
+  forbidden_artifacts: [full-prd, full-design, epic-plan, duplicate-review-documents]
+  completion_gates:
+    - impact-review-approved
+    - change-spec-acceptance-met
+    - fresh-final-verification

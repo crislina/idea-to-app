@@ -1,0 +1,4 @@
+interface:
+  display_name: "Clarify requirements"
+  short_description: "Create a PRD, Feature Spec, or Change Spec."
+  default_prompt: "Use -requirements for this request."

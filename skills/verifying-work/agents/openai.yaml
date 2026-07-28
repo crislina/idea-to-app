@@ -1,0 +1,4 @@
+interface:
+  display_name: "Verify application work"
+  short_description: "Gather fresh Task, Epic, or final evidence."
+  default_prompt: "Use -work for this request."

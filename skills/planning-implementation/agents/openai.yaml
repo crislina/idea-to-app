@@ -1,0 +1,4 @@
+interface:
+  display_name: "Plan implementation"
+  short_description: "Create Epic plans, Task plans, or direct steps."
+  default_prompt: "Use -implementation for this request."

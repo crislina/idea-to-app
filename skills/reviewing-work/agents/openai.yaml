@@ -1,0 +1,4 @@
+interface:
+  display_name: "Review workflow work"
+  short_description: "Review requirements, designs, plans, tasks, Epics, or code."
+  default_prompt: "Use -work for this request."

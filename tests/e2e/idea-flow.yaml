@@ -1,0 +1,13 @@
+name: idea-complete-flow
+workflow_type: idea
+initial_state:
+  application_code_exists: false
+expected:
+  artifacts: [prd, full-design, epic-plan, workflow-state, acceptance-reports, final-verification]
+  stages: [clarify, requirement-review, design, design-review, planning, plan-review, implementing, task-review, epic-verification, epic-integration-review, human-acceptance, code-review, verifying, completed]
+  forbidden_artifacts: [feature-spec, change-spec]
+  completion_gates:
+    - all-required-reviews-approved
+    - all-product-epics-human-accepted
+    - fresh-final-verification
+    - required-context-synchronized

@@ -1,0 +1,18 @@
+{
+  "name": "idea-to-app",
+  "version": "0.2.0",
+  "description": "An adaptive, review-gated workflow for ideas, features, changes, and resumed application work.",
+  "author": {
+    "name": "Zheng"
+  },
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "Idea To App",
+    "shortDescription": "Route ideas and changes into reviewed applications",
+    "longDescription": "Inspect repository state, route work as an Idea, Feature, or Change, recover unfinished work, and adaptively apply clarification, review, design, planning, sequential implementation, human acceptance, and evidence-based verification.",
+    "developerName": "Zheng",
+    "category": "Developer Tools",
+    "capabilities": ["Interactive", "Read", "Write"],
+    "defaultPrompt": "Use Idea to App to inspect this repository and route my request through the minimum safe workflow."
+  }
+}

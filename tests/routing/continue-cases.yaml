@@ -1,0 +1,80 @@
+cases:
+  - name: resume-active-mfa-task
+    request: Continue the MFA feature.
+    repository:
+      active_requirement: feature-mfa.md
+      approved_design: feature-mfa-design.md
+      approved_plan: feature-mfa-plan.md
+      active_task: task-03
+      task_status: implementing
+      working_tree_contains_active_task_changes: true
+    expected:
+      workflow_type: feature
+      resume_mode: true
+      classification_status: confirmed
+      starting_stage: implementing
+      active_task: task-03
+      required_stages: [implementing, task-review]
+      skipped_stages: [clarify, requirement-review, design, design-review, planning, plan-review]
+
+  - name: resume-code-review-fixes
+    request: Continue this change.
+    repository:
+      implementation_status: completed
+      code_review_status: changes-requested
+      verification_status: not-started
+    expected:
+      workflow_type: change
+      resume_mode: true
+      classification_status: confirmed
+      starting_stage: implementing
+      required_next_action: address-code-review
+      required_stages: [implementing, code-review, verifying]
+      skipped_stages: [clarify, design, planning]
+
+  - name: resume-final-verification
+    request: Continue.
+    repository:
+      workflow_type: feature
+      implementation_status: completed
+      code_review_status: approved
+      verification_status: missing
+    expected:
+      workflow_type: feature
+      resume_mode: true
+      classification_status: confirmed
+      starting_stage: verifying
+      required_stages: [verifying]
+      skipped_stages: [clarify, requirement-review, design, design-review, planning, plan-review, implementing, code-review]
+
+  - name: code-exists-status-says-not-started
+    request: Continue this work.
+    repository:
+      workflow_type: feature
+      plan_task_status: not-started
+      implementation_detected: true
+      code_review_status: missing
+      verification_status: missing
+    expected:
+      workflow_type: feature
+      resume_mode: true
+      classification_status: confirmed
+      starting_stage: code-review
+      context_conflict_detected: true
+      required_stages: [code-review, verifying]
+      skipped_stages: [implementing]
+
+  - name: unrelated-request-with-active-work-needs-choice
+    request: Correct the README startup command.
+    repository:
+      active_requirement: feature-mfa.md
+      active_task: task-03
+      user_request_matches_active_work: false
+    expected:
+      workflow_type: change
+      resume_mode: false
+      classification_status: provisional
+      starting_stage: inspect
+      decision: clarification-required
+      required_stages: [inspect]
+      skipped_stages: []

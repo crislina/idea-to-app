@@ -1,0 +1,4 @@
+interface:
+  display_name: "Design application changes"
+  short_description: "Create full, delta, focused, or inline designs."
+  default_prompt: "Use -application for this request."

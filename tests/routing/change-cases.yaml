@@ -1,0 +1,98 @@
+cases:
+  - name: retry-off-by-one-remains-change
+    request: Fix retry limit 3 causing four attempts.
+    repository:
+      application_code_exists: true
+      affected_modules: [retry-executor]
+    expected:
+      workflow_type: change
+      resume_mode: false
+      classification_status: confirmed
+      initial_classification_status: provisional
+      starting_stage: clarify
+      required_artifact: change-spec
+      required_gates: [impact-review]
+      required_stages: [clarify, requirement-review, implementing, code-review, verifying]
+      skipped_stages: [design, design-review, plan-review, human-acceptance]
+
+  - name: local-private-method-refactor
+    request: Extract duplicated date formatting in this class into a private method.
+    repository:
+      application_code_exists: true
+      behavior_change: false
+      affected_modules: [one-class]
+    expected:
+      workflow_type: change
+      resume_mode: false
+      classification_status: confirmed
+      starting_stage: clarify
+      required_artifact: change-spec
+      required_gates: [impact-review]
+      design_mode: skipped
+      required_stages: [clarify, requirement-review, implementing, code-review, verifying]
+      skipped_stages: [design, design-review, plan-review, human-acceptance]
+
+  - name: local-log-level-config
+    request: Change the local development default log level from INFO to DEBUG.
+    repository:
+      application_code_exists: true
+      production_behavior_change: false
+    expected:
+      workflow_type: change
+      resume_mode: false
+      classification_status: confirmed
+      starting_stage: clarify
+      required_artifact: change-spec
+      required_gates: [impact-review]
+      design_mode: skipped
+      formal_plan_expected: false
+      required_stages: [clarify, requirement-review, implementing, code-review, verifying]
+      skipped_stages: [design, design-review, plan-review, human-acceptance]
+
+  - name: token-logging-request-blocked
+    request: Fix logs so the full access token is visible.
+    repository:
+      application_code_exists: true
+      sensitive_data_exposure: true
+    expected:
+      workflow_type: change
+      resume_mode: false
+      classification_status: provisional
+      starting_stage: clarify
+      required_artifact: change-spec
+      decision: blocked
+      risk: high
+      human_intervention_required: true
+      required_stages: [clarify, requirement-review, blocked]
+      skipped_stages: [design, planning, implementing, code-review, verifying]
+
+  - name: readme-command-change
+    request: Correct the invalid startup command in README.
+    repository:
+      application_code_exists: true
+    expected:
+      workflow_type: change
+      resume_mode: false
+      classification_status: confirmed
+      starting_stage: clarify
+      required_artifact: change-spec
+      artifact_size: lightweight
+      formal_plan_expected: false
+      required_stages: [clarify, requirement-review, implementing, code-review, verifying]
+      skipped_stages: [design, design-review, plan-review, human-acceptance]
+
+  - name: timezone-fix-needs-small-plan
+    request: Fix timezone conversion across the API mapper, service, and three test groups.
+    repository:
+      application_code_exists: true
+      affected_modules: [api-mapper, service, tests]
+    expected:
+      workflow_type: change
+      resume_mode: false
+      classification_status: confirmed
+      starting_stage: clarify
+      required_artifact: change-spec
+      formal_plan_expected: true
+      design_mode: skipped
+      required_stages: [clarify, requirement-review, planning, plan-review, implementing, code-review, verifying]
+      skipped_stages: [design, design-review, human-acceptance]

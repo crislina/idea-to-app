@@ -1,0 +1,16 @@
+name: change-upgrades-feature
+workflow_type: feature
+initial_state:
+  initial_workflow_type: change
+expected:
+  artifacts: [change-spec, feature-spec, design-delta, epic-task-plan, workflow-state, final-verification]
+  stages: [clarify, requirement-review, design, design-review, planning, plan-review, implementing, task-review, epic-verification, epic-integration-review, human-acceptance, code-review, verifying, completed]
+  forbidden_artifacts: [discarded-change-information, conflicting-duplicate-requirement]
+  state:
+    classification_status: upgraded
+    previous_workflow_type: change
+  completion_gates:
+    - collected-change-information-preserved
+    - feature-requirements-approved
+    - all-required-epics-human-accepted
+    - fresh-final-verification

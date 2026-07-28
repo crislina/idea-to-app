@@ -1,0 +1,4 @@
+interface:
+  display_name: "Implement work sequentially"
+  short_description: "Execute one Task at a time with resumable state."
+  default_prompt: "Use -work for this request."

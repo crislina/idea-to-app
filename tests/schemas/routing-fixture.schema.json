@@ -1,0 +1,22 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "required": ["name", "request", "repository", "expected"],
+  "properties": {
+    "name": { "type": "string", "minLength": 1 },
+    "request": { "type": "string", "minLength": 1 },
+    "repository": { "type": "object" },
+    "expected": {
+      "type": "object",
+      "required": ["workflow_type", "resume_mode", "classification_status", "starting_stage"],
+      "properties": {
+        "workflow_type": { "enum": ["idea", "feature", "change"] },
+        "resume_mode": { "type": "boolean" },
+        "classification_status": { "enum": ["provisional", "confirmed", "upgraded", "downgraded"] },
+        "starting_stage": {
+          "enum": ["inspect", "clarify", "requirement-review", "design", "design-review", "planning", "plan-review", "implementing", "task-review", "epic-verification", "epic-integration-review", "human-acceptance", "code-review", "verifying", "updating-context", "completed", "blocked"]
+        }
+      }
+    }
+  }
+}

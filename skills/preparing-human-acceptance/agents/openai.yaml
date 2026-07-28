@@ -1,0 +1,4 @@
+interface:
+  display_name: "Prepare human acceptance"
+  short_description: "Prepare UI, workflow, and API product acceptance."
+  default_prompt: "Use -human-acceptance for this request."

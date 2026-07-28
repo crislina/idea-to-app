@@ -1,0 +1,8 @@
+{
+  "name": "idea-to-app",
+  "version": "0.2.0",
+  "description": "An adaptive, review-gated workflow for ideas, features, changes, and resumed application work.",
+  "author": { "name": "Zheng" },
+  "license": "MIT",
+  "keywords": ["routing", "prd", "features", "changes", "implementation-planning", "human-acceptance", "code-review"]
+}

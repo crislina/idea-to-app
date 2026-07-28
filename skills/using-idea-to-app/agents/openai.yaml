@@ -1,0 +1,4 @@
+interface:
+  display_name: "Use Idea to App"
+  short_description: "Route and resume adaptive application work."
+  default_prompt: "Use -idea-to-app for this request."

@@ -1,0 +1,40 @@
+cases:
+  - name: apparent-bug-upgrades-feature
+    request: Fix users being able to continue after five failed login attempts.
+    repository:
+      application_code_exists: true
+      persistent_lockout_state_required: true
+      login_flow_change: true
+      password_reset_flow_affected: true
+      admin_unlock_requirement: unclear
+    expected:
+      initial_workflow_type: change
+      workflow_type: feature
+      resume_mode: false
+      classification_status: upgraded
+      previous_workflow_type: change
+      decision: upgrade
+      starting_stage: clarify
+      required_artifact: feature-spec
+      required_stages: [clarify, requirement-review, design, design-review, planning, plan-review, implementing, human-acceptance, code-review, verifying]
+      skipped_stages: []
+
+  - name: named-feature-downgrades-change
+    request: Add a feature flag that disables welcome mail in the test environment.
+    repository:
+      application_code_exists: true
+      production_behavior_change: false
+      user_visible_behavior_change: false
+      data_model_change: false
+      affected_area: test-environment-config
+    expected:
+      initial_workflow_type: feature
+      workflow_type: change
+      resume_mode: false
+      classification_status: downgraded
+      previous_workflow_type: feature
+      decision: downgrade
+      starting_stage: clarify
+      required_artifact: change-spec
+      required_stages: [clarify, requirement-review, implementing, code-review, verifying]
+      skipped_stages: [design, design-review, plan-review, human-acceptance]
